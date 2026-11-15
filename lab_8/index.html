@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Акустична варта — Моніторинг шуму</title>
   <link rel="stylesheet" href="./style.css">
- <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./dist/sensors.js"></script>
+  
 </head>
 <body>
 
@@ -35,19 +36,73 @@
         <a href="#order" class="btn btn-primary">Замовити дослідження</a>
       </div>
       <div class="sensor-decoration">
-        <img src="./assets/img/2_lab_header (1).png" alt="Акустичний датчик" class="sensor-img">
+        <img src="./img/2_lab_header (1).png" alt="Акустичний датчик" class="sensor-img">
       </div>
     </section>
 
-  <section id="monitoring" class="section-container">
-  <h2>Поточний моніторинг</h2>
-  <p class="section-subtitle">
-    Середній рівень шуму мережі: <strong id="avg-noise">0 dB</strong>
-  </p>
+    <section id="monitoring" class="section-container">
+      <h2>Поточний моніторинг</h2>
+      <div class="cards-wrapper">
+        <div class="card metric-card">
+          <span class="card-label">Об'єкт</span>
+          <strong class="card-value">ЖК «Зелений»</strong>
+          <span class="card-subtext">Київ, вул. Лісова, 12</span>
+        </div>
+        <div class="card metric-card">
+          <span class="card-label">Середній рівень</span>
+          <strong class="card-value">54 дБ</strong>
+          <span class="badge badge-success">Норма</span>
+        </div>
+        <div class="card metric-card">
+          <span class="card-label">Період вимірювань</span>
+          <strong class="card-value">08:00 – 18:00</strong>
+          <span class="card-subtext">Сьогодні</span>
+        </div>
+        <div class="card metric-card">
+          <span class="card-label">Кількість точок</span>
+          <strong class="card-value">6</strong>
+          <span class="card-subtext">Активні датчики</span>
+        </div>
+        <div class="card metric-card">
+          <span class="card-label">Статус</span>
+          <strong class="card-value status-text">Вимірювання тривають</strong>
+        </div>
+      </div>
+    </section>
 
-  <div id="sensors-container" class="cards-wrapper"></div>
-</section>
-       
+
+    <section class="active-sensors">
+        <h2>Активні сенсори</h2>
+        <p class="subtitle">Секція показує активні сенсори та дає змогу відфільтрувати їх за районом і статусом.</p>
+        
+        <div class="sensor-filters">
+          <div class="filter-controls">
+            <label class="filter-label">
+              Район
+              <select id="district-filter" class="filter-select">
+                <option value="all">Усі райони</option>
+                <option value="Галицький">Галицький</option>
+                <option value="Франківський">Франківський</option>
+                <option value="Шевченківський">Шевченківський</option>
+                <option value="Сихівський">Сихівський</option>
+                <option value="Личаківський">Личаківський</option>
+                <option value="Залізничний">Залізничний</option>
+              </select>
+            </label>
+      
+            <label class="checkbox-label">
+              <input type="checkbox" id="critical-filter">
+              Тільки критичні
+            </label>
+          </div>
+          <p class="filter-hint">Фільтри застосовуються автоматично після зміни значення.</p>
+        </div>
+      
+        <!-- ОСЬ СУДИ ВСТАВЛЯЄМО (Замість старого <div class="sensor-list"></div>) -->
+        <div id="sensors-list" class="sensor-list"></div>
+      </section>
+
+
 
     <section id="services" class="section-container">
       <h2>Напрями роботи</h2>
