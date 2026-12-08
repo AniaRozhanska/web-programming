@@ -69,6 +69,7 @@ export class App {
 
   toggleStatus(id: number) {
     const sensor = this.sensors.find(sensor => sensor.id === id);
+
     if (sensor) {
       sensor.status = sensor.status === 'active' ? 'inactive' : 'active';
     }

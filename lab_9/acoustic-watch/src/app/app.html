@@ -4,21 +4,25 @@
 
   <section class="sensor-form">
     <h2>Додати датчик</h2>
+
     <input
       type="text"
       placeholder="Назва датчика"
       [(ngModel)]="newName"
     />
+
     <input
       type="text"
       placeholder="Район"
       [(ngModel)]="newDistrict"
     />
+
     <input
       type="number"
       placeholder="Рівень шуму, дБ"
       [(ngModel)]="newNoiseLevel"
     />
+
     <button type="button" (click)="addSensor()">
       Додати датчик
     </button>
