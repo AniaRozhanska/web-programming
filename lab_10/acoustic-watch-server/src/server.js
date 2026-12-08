@@ -9,7 +9,7 @@ app.use(express.json());
 
 
 app.get('/', (req, res) => {
-  res.json({ message: 'Acoustic Watch API is running' });
+  res.json({ message: 'Acoustic Watch API is running (v2)' });
 });
 
 app.get('/api/sensors', (req, res) => {
